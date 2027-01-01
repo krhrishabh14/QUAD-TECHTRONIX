@@ -130,7 +130,11 @@ export const LogoStudioModal: React.FC<LogoStudioModalProps> = ({ isOpen, onClos
                 : 'bg-slate-100 border-slate-300'
             }`}
           >
-            <QuadLogo size="xl" glow={activeBg !== 'light'} />
+            <QuadLogo
+              size="xl"
+              glow={activeBg !== 'light'}
+              tone={activeBg === 'light' ? 'on-light' : 'on-dark'}
+            />
           </div>
           <span className="text-[11px] font-mono text-emerald-400/80 block text-center">
             ✓ Zero black background bounding box · 100% transparent alpha channels

@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenProposal }) =>
           {/* Brand Info */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <QuadLogo size="sm" glow={false} />
+              <QuadLogo size="sm" glow={false} tone="on-dark" />
               <div className="flex flex-col">
                 <span className="font-bold text-base text-white tracking-tight">
                   QUAD <span className="text-emerald-400">TECHTRONIX</span>

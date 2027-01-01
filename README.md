@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/quad_logo.png" width="120" alt="Quad Techtronix logo" />
+<img src="public/favicon.svg" width="120" alt="Quad Techtronix logo" />
 
 # Quad Techtronix
 

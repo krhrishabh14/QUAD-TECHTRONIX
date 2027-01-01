@@ -5,6 +5,8 @@ interface QuadLogoProps {
   showText?: boolean;
   className?: string;
   glow?: boolean;
+  /** Background the logo sits on. 'auto' follows the light/dark theme. */
+  tone?: 'auto' | 'on-light' | 'on-dark';
   onClick?: () => void;
 }
 
@@ -13,6 +15,7 @@ export const QuadLogo: React.FC<QuadLogoProps> = ({
   showText = false,
   className = '',
   glow = true,
+  tone = 'auto',
   onClick,
 }) => {
   const [customLogoUrl, setCustomLogoUrl] = useState<string | null>(null);
@@ -46,8 +49,13 @@ export const QuadLogo: React.FC<QuadLogoProps> = ({
     xl: { box: 140, px: 'w-36 h-36', text: 'text-3xl' },
   };
 
+  const toneMap = {
+    auto: { frame: 'text-black dark:text-white', accent: 'dark:fill-[#E08A4E]' },
+    'on-light': { frame: 'text-black', accent: '' },
+    'on-dark': { frame: 'text-white', accent: 'fill-[#E08A4E]' },
+  };
+
   const current = sizeMap[size];
-  const pngSrc = customLogoUrl || '/quad_logo.png';
 
   return (
     <div 
@@ -62,255 +70,32 @@ export const QuadLogo: React.FC<QuadLogoProps> = ({
           />
         )}
 
-        {!imgError ? (
-          /* High-resolution attached PNG logo with transparent background */
+        {customLogoUrl && !imgError ? (
           <img
-            src={pngSrc}
+            src={customLogoUrl}
             alt="Quad Techtronix Logo"
             onError={() => setImgError(true)}
             className="w-full h-full object-contain drop-shadow-md select-none"
           />
         ) : (
-          /* Vector Fallback */
           <svg
-            viewBox="0 0 200 200"
-            className="w-full h-full drop-shadow-md select-none overflow-visible"
-            fill="none"
+            viewBox="18 18 187 187"
+            role="img"
+            aria-label="Quad Techtronix Logo"
+            className={`w-full h-full select-none ${toneMap[tone].frame}`}
             xmlns="http://www.w3.org/2000/svg"
           >
-            <defs>
-              {/* Green PCB Solder Mask Gradients with Glass-Fiber Depth */}
-              <linearGradient id="pcbGradTopLeft" x1="20" y1="20" x2="98" y2="98" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#124a2c" />
-                <stop offset="60%" stopColor="#0e3f24" />
-                <stop offset="100%" stopColor="#082515" />
-              </linearGradient>
-
-              <linearGradient id="pcbGradTopRight" x1="180" y1="20" x2="102" y2="98" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#1e6e44" />
-                <stop offset="45%" stopColor="#114729" />
-                <stop offset="100%" stopColor="#082515" />
-              </linearGradient>
-
-              <linearGradient id="pcbGradBottomLeft" x1="20" y1="180" x2="98" y2="102" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#1e6e44" />
-                <stop offset="50%" stopColor="#114729" />
-                <stop offset="100%" stopColor="#082515" />
-              </linearGradient>
-
-              <linearGradient id="pcbGradBottomRight" x1="180" y1="180" x2="102" y2="102" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#124a2c" />
-                <stop offset="50%" stopColor="#0e3f24" />
-                <stop offset="100%" stopColor="#082515" />
-              </linearGradient>
-
-              {/* Green Conductive Trace Gradient */}
-              <linearGradient id="goldTrace" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#34d399" />
-                <stop offset="35%" stopColor="#10b981" />
-                <stop offset="75%" stopColor="#059669" />
-                <stop offset="100%" stopColor="#6ee7b7" />
-              </linearGradient>
-
-              {/* Rim Highlight Gradient */}
-              <linearGradient id="rimGlow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#3be688" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#105731" stopOpacity="0.2" />
-              </linearGradient>
-
-              <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="0" stdDeviation="1" floodColor="#10b981" floodOpacity="0.5" />
-              </filter>
-            </defs>
-
-            {/* === PETAL 1: TOP-LEFT === */}
-            <g id="petal-tl">
-              {/* Flat top & left with rounded outer corner, exactly as in user's image */}
-              <path
-                d="M98 98 L24 98 L24 32 Q24 24 32 24 L98 24 Z"
-                fill="url(#pcbGradTopLeft)"
-                stroke="#1f7a49"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M96 96 L27 96 L27 34 Q27 27 34 27 L96 27 Z"
-                fill="none"
-                stroke="url(#rimGlow)"
-                strokeWidth="0.8"
-                opacity="0.7"
-              />
-
-              {/* Vias along Top & Left straight edges */}
-              <circle cx="28" cy="38" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="28" cy="50" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="28" cy="62" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="28" cy="74" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="28" cy="86" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-
-              <circle cx="42" cy="28" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="56" cy="28" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="70" cy="28" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="84" cy="28" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-
-              {/* Gold Routed Traces at 45° angles */}
-              <path d="M42 28 L42 42 L58 58 L78 58 L96 76" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M56 28 L56 38 L68 50 L84 50 L96 62" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M70 28 L70 34 L80 44 L90 44 L96 50" stroke="url(#goldTrace)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M84 28 L84 32 L92 40 L96 40" stroke="url(#goldTrace)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-
-              <path d="M28 50 L38 50 L52 64 L72 64 L96 88" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M28 62 L34 62 L48 76 L68 76 L86 94" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M28 74 L38 84 L56 84 L66 94" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-
-              {/* SMD Resistors & ICs */}
-              <rect x="62" y="52" width="7" height="3.5" rx="0.8" fill="#181a19" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <rect x="76" y="68" width="7" height="3.5" rx="0.8" fill="#181a19" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <rect x="44" y="66" width="6" height="3" rx="0.6" fill="#181a19" stroke="url(#goldTrace)" strokeWidth="0.6" />
-            </g>
-
-            {/* === PETAL 2: TOP-RIGHT === */}
-            <g id="petal-tr">
-              {/* Organic curved wing contour matching user's image */}
-              <path
-                d="M102 98 L176 98 C176 56 156 24 102 24 Z"
-                fill="url(#pcbGradTopRight)"
-                stroke="#1f7a49"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M104 96 L171 96 C171 58 152 28 104 28 Z"
-                fill="none"
-                stroke="url(#rimGlow)"
-                strokeWidth="0.8"
-                opacity="0.7"
-              />
-
-              {/* Circular Gold Vias tracing the outer curved perimeter */}
-              <circle cx="168" cy="42" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="154" cy="33" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="138" cy="28" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="120" cy="26" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-
-              <circle cx="173" cy="58" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="174" cy="74" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="172" cy="88" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-
-              {/* Gold Routed Traces */}
-              <path d="M168 42 L150 60 L124 60 L104 80" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M154 33 L142 45 L126 45 L104 67" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M138 28 L128 38 L114 38 L104 48" stroke="url(#goldTrace)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-
-              <path d="M173 58 L158 73 L138 73 L118 93" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M174 74 L162 86 L144 86 L134 96" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-
-              {/* Realistic SOIC-8 Microchip Package with gold lead pins */}
-              <rect x="134" y="52" width="10" height="7" rx="1" fill="#141815" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              {/* Pin legs */}
-              <line x1="132" y1="54" x2="134" y2="54" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="132" y1="56" x2="134" y2="56" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="132" y1="58" x2="134" y2="58" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="144" y1="54" x2="146" y2="54" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="144" y1="56" x2="146" y2="56" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="144" y1="58" x2="146" y2="58" stroke="url(#goldTrace)" strokeWidth="0.8" />
-
-              {/* SMD Resistor */}
-              <rect x="116" y="66" width="7" height="3.5" rx="0.8" fill="#181a19" stroke="url(#goldTrace)" strokeWidth="0.8" />
-            </g>
-
-            {/* === PETAL 3: BOTTOM-LEFT (Specifically targeted by user focus) === */}
-            <g id="petal-bl">
-              {/* Organic curved leaf wing contour matching user's image */}
-              <path
-                d="M98 102 L24 102 C24 144 44 176 98 176 Z"
-                fill="url(#pcbGradBottomLeft)"
-                stroke="#1f7a49"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M96 104 L28 104 C28 140 48 171 96 171 Z"
-                fill="none"
-                stroke="url(#rimGlow)"
-                strokeWidth="0.8"
-                opacity="0.7"
-              />
-
-              {/* Outer Circular Vias tracing the curved perimeter */}
-              <circle cx="34" cy="158" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="48" cy="166" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="64" cy="170" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="80" cy="172" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-
-              <circle cx="28" cy="144" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="26" cy="126" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="26" cy="110" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-
-              {/* Gold Routed Traces */}
-              <path d="M34 158 L52 140 L78 140 L96 122" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M48 166 L60 154 L76 154 L96 134" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M64 170 L72 162 L86 162 L96 152" stroke="url(#goldTrace)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-
-              <path d="M28 144 L44 128 L64 128 L84 108" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M26 126 L40 112 L60 112 L66 106" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-
-              {/* SMD Resistor & SOIC Chip */}
-              <rect x="56" y="138" width="7" height="3.5" rx="0.8" fill="#181a19" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <rect x="72" y="122" width="10" height="7" rx="1" fill="#141815" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="70" y1="124" x2="72" y2="124" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="70" y1="126" x2="72" y2="126" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="70" y1="128" x2="72" y2="128" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="82" y1="124" x2="84" y2="124" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="82" y1="126" x2="84" y2="126" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="82" y1="128" x2="84" y2="128" stroke="url(#goldTrace)" strokeWidth="0.8" />
-            </g>
-
-            {/* === PETAL 4: BOTTOM-RIGHT === */}
-            <g id="petal-br">
-              {/* Organic curved wing contour matching user's image */}
-              <path
-                d="M102 102 L176 102 C176 144 156 176 102 176 Z"
-                fill="url(#pcbGradBottomRight)"
-                stroke="#1f7a49"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M104 104 L171 104 C171 140 152 171 104 171 Z"
-                fill="none"
-                stroke="url(#rimGlow)"
-                strokeWidth="0.8"
-                opacity="0.7"
-              />
-
-              {/* Circular Gold Vias */}
-              <circle cx="166" cy="158" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="152" cy="166" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="136" cy="170" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="120" cy="172" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-
-              <circle cx="172" cy="144" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="174" cy="126" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-              <circle cx="174" cy="110" r="2.5" fill="#082515" stroke="url(#goldTrace)" strokeWidth="1.5" />
-
-              {/* Gold Routed Traces */}
-              <path d="M166 158 L148 140 L122 140 L104 122" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M152 166 L140 154 L124 154 L104 134" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M136 170 L128 162 L114 162 L104 152" stroke="url(#goldTrace)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-
-              <path d="M172 144 L156 128 L136 128 L116 108" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M174 126 L160 112 L140 112 L134 106" stroke="url(#goldTrace)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-
-              {/* SMD Resistors & IC */}
-              <rect x="130" y="130" width="10" height="7" rx="1" fill="#141815" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="128" y1="132" x2="130" y2="132" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="128" y1="134" x2="130" y2="134" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="140" y1="132" x2="142" y2="132" stroke="url(#goldTrace)" strokeWidth="0.8" />
-              <line x1="140" y1="134" x2="142" y2="134" stroke="url(#goldTrace)" strokeWidth="0.8" />
-
-              <rect x="116" y="122" width="7" height="3.5" rx="0.8" fill="#181a19" stroke="url(#goldTrace)" strokeWidth="0.8" />
-            </g>
-
-            {/* Central Precision Contact Ring */}
-            <circle cx="100" cy="100" r="4" fill="#10b981" filter="url(#goldGlow)" />
-            <circle cx="100" cy="100" r="1.8" fill="#082515" />
+            <path
+              fill="currentColor"
+              fillRule="evenodd"
+              d="M54 24H146C162.57 24 176 37.43 176 54V151.25L152 127.25V57C152 52.03 147.97 48 143 48H57C52.03 48 48 52.03 48 57V143C48 147.97 52.03 152 57 152H127.25L151.25 176H54C37.43 176 24 162.57 24 146V54C24 37.43 37.43 24 54 24Z"
+            />
+            <path
+              fill="#B8612A"
+              className={toneMap[tone].accent}
+              fillRule="evenodd"
+              d="M79 74H121C123.76 74 126 76.24 126 79V113.98L173.99 161.97C175.88 161.34 177.9 161 180 161C190.49 161 199 169.51 199 180C199 190.49 190.49 199 180 199C169.51 199 161 190.49 161 180C161 177.9 161.34 175.88 161.97 173.99L113.98 126H79C76.24 126 74 123.76 74 121V79C74 76.24 76.24 74 79 74ZM188 180C188 175.58 184.42 172 180 172C175.58 172 172 175.58 172 180C172 184.42 175.58 188 180 188C184.42 188 188 184.42 188 180Z"
+            />
           </svg>
         )}
       </div>
