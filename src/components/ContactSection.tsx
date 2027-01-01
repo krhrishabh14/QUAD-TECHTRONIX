@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Building2, MapPin, Send, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
+import { CONTACT_EMAIL, buildMailto } from '../contact';
 
 export const ContactSection: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -8,13 +9,23 @@ export const ContactSection: React.FC = () => {
     email: '',
     organization: '',
     role: '',
-    partnershipTrack: 'Category 02: Fabless Commercial Co-Investment',
+    partnershipTrack: 'Category 02: Fabless Commercial Co-Investment & P-DLI',
     message: '',
   });
+
+  const mailto = buildMailto(`Partnership inquiry: ${formData.organization || formData.name}`, [
+    ['Name', formData.name],
+    ['Email', formData.email],
+    ['Organization', formData.organization],
+    ['Role', formData.role],
+    ['Track', formData.partnershipTrack],
+    ['Message', formData.message],
+  ]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
+    window.location.href = mailto;
     setFormSubmitted(true);
   };
 
@@ -67,7 +78,7 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <span className="font-semibold text-slate-900 dark:text-white block">Official Communications</span>
-                    <span className="font-mono text-emerald-700 dark:text-emerald-400 font-semibold">krhrishabh14@gmail.com</span>
+                    <span className="font-mono text-emerald-700 dark:text-emerald-400 font-semibold">{CONTACT_EMAIL}</span>
                   </div>
                 </div>
 
@@ -101,9 +112,10 @@ export const ContactSection: React.FC = () => {
             {formSubmitted ? (
               <div className="p-8 text-center space-y-4">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 dark:text-emerald-400 mx-auto" />
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Inquiry Transmitted Successfully</h3>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">One more step: press send</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong className="text-emerald-700 dark:text-emerald-300">{formData.name}</strong>. Your consortium communication has been logged. Our leadership team will review your requirements under the selected Semicon 2.0 framework and reach out shortly.
+                  Thank you, <strong className="text-emerald-700 dark:text-emerald-300">{formData.name}</strong>. Your inquiry is ready in your email app. Send it and our leadership team will review it. Nothing opened?{' '}
+                  <a href={mailto} className="underline">Try again</a> or write to {CONTACT_EMAIL}.
                 </p>
                 <button
                   onClick={() => setFormSubmitted(false)}

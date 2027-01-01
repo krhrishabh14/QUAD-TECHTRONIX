@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FOUNDER_STORY } from '../data/semiconData';
 import { GraduationCap, Award, BookOpen, Users, CheckCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { QuadLogo } from './QuadLogo';
+import { CONTACT_EMAIL, buildMailto } from '../contact';
 
 export const TalentEcosystem: React.FC = () => {
   const [fellowshipSubmitted, setFellowshipSubmitted] = useState(false);
@@ -14,9 +15,19 @@ export const TalentEcosystem: React.FC = () => {
     interests: 'RTL Design & Verification',
   });
 
+  const mailto = buildMailto(`Student fellowship application: ${studentForm.name}`, [
+    ['Name', studentForm.name],
+    ['Email', studentForm.email],
+    ['College', studentForm.college],
+    ['Degree', studentForm.degree],
+    ['Year', studentForm.yearOfStudy],
+    ['Interest', studentForm.interests],
+  ]);
+
   const handleFellowshipSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!studentForm.name || !studentForm.email) return;
+    window.location.href = mailto;
     setFellowshipSubmitted(true);
   };
 
@@ -150,9 +161,10 @@ export const TalentEcosystem: React.FC = () => {
             {fellowshipSubmitted ? (
               <div className="p-6 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-500 rounded-xl text-center space-y-3">
                 <CheckCircle className="w-10 h-10 text-emerald-600 dark:text-emerald-400 mx-auto" />
-                <h4 className="text-base font-bold text-slate-900 dark:text-white">Application Received!</h4>
+                <h4 className="text-base font-bold text-slate-900 dark:text-white">One more step: press send</h4>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Thank you, <strong className="text-emerald-700 dark:text-emerald-300">{studentForm.name}</strong>. Our engineering team at Quad Techtronix will review your academic profile for the upcoming MPW tapeout cohort and send EDA grid access credentials.
+                  Thank you, <strong className="text-emerald-700 dark:text-emerald-300">{studentForm.name}</strong>. Your application is ready in your email app. Send it and our engineering team will review your academic profile. Nothing opened?{' '}
+                  <a href={mailto} className="underline">Try again</a> or write to {CONTACT_EMAIL}.
                 </p>
                 <button
                   onClick={() => setFellowshipSubmitted(false)}
