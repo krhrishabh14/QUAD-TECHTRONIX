@@ -1,76 +1,50 @@
-# QUAD TECHTRONIX
+<div align="center">
 
-> **By Quad Engineers**
+<img src="public/quad_logo.png" width="120" alt="Quad Techtronix logo" />
 
-The official portal for **Quad Techtronix**, built with **TypeScript**, **Vite**, and **Bun**.
+# Quad Techtronix
 
-**Live Site:** [quadtechtronix.xyz](https://quadtechtronix.xyz)
+The website of Quad Techtronix, the semiconductor and electronics arm of Quad Engineers.
 
----
+**[quadtechtronix.xyz](https://quadtechtronix.xyz)**
 
-## Tech Stack
+</div>
 
-- **Languages:** TypeScript (97.8%), HTML (1.2%), CSS (1%)
-- **Build Tool:** Vite (`vite.config.ts`)
-- **Package Manager:** Bun (`bun.lock`) / npm
-- **Deployment:** GitHub Pages (`CNAME` configured for `quadtechtronix.xyz`)
+## What's on the site
 
-## Project Structure
+- **Semicon 2.0:** a guide to the scheme and its directives
+- **Silicon IPs:** the product line, with a die visualizer
+- **Fiscal calculator:** estimates grants and DLI reimbursements
+- **Tapeout flow:** the multi-project wafer (MPW) tapeout and validation schedule
+- **Talent & ECE:** the campus-to-wafer talent initiative
+- **Pitch generator:** drafts a project dossier
 
-```text
-QUAD-TECHTRONIX/
-├── public/          # Static public assets
-├── src/             # Application source code & components
-├── CNAME            # Custom domain configuration (quadtechtronix.xyz)
-├── bun.lock         # Bun lockfile
-├── index.html       # Entry HTML file
-├── metadata.json    # App metadata configuration
-├── package.json     # Dependencies and scripts
-├── tsconfig.json    # TypeScript configuration
-├── vite.config.ts   # Vite build configuration
-├── .env.example     # Environment variable template
-└── .gitignore
+## Tech stack
 
-```
+React 19, TypeScript, Tailwind CSS 4 and Vite, hosted on Vercel. Every push to `main` updates the live site.
 
-## Getting Started
+## Run it locally
+
+You need Node.js 22 or newer.
 
 ```bash
-# 1. Clone the repository
-git clone [https://github.com/krhrishabh14/QUAD-TECHTRONIX.git](https://github.com/krhrishabh14/QUAD-TECHTRONIX.git)
+git clone https://github.com/krhrishabh14/QUAD-TECHTRONIX.git
 cd QUAD-TECHTRONIX
-
-# 2. Install dependencies (using Bun or npm)
-bun install
-# or: npm install
-
-# 3. Set up environment variables
-cp .env.example .env
-
-# 4. Run the development server
-bun run dev
-# or: npm run dev
-
+npm install
+npm run dev
 ```
 
-## Build for Production
+Then open http://localhost:3000. No API keys are needed.
 
-```bash
-bun run build
-# or: npm run build
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the site into `dist/` |
+| `npm run preview` | Serves the built site |
+| `npm run lint` | Checks the TypeScript types |
 
-```
+## About
 
----
+Made by [Hrishabh Kumar](https://github.com/krhrishabh14) as part of [Quad Engineers](https://quadengineers.online).
 
-## Author
-
-**Hrishabh Kumar**
-
-* **GitHub:** [@krhrishabh14](https://github.com/krhrishabh14)
-* **LinkedIn:** linkedin.com/in/hrishabh-kumar-01b941282
-
-## License
-
-© 2026 Quad Engineers. All Rights Reserved.
-
+© 2026 Quad Engineers. All rights reserved.
